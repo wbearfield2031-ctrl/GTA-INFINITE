@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infinite Streets</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="game-canvas" aria-label="Infinite Streets game canvas"></canvas>
+
+    <div id="hud">
+      <div class="hud-top">
+        <div class="hud-block">
+          <span id="city-label" class="eyebrow">Port Mercy</span>
+          <strong id="mission-title">A Way In</strong>
+          <span id="mission-objective">Reach the safehouse marker.</span>
+        </div>
+        <div class="hud-block hud-right">
+          <span id="health-label">100 HP</span>
+          <div class="health-track"><div id="health-fill"></div></div>
+          <span id="cash-label">$0</span>
+        </div>
+      </div>
+      <div class="hud-bottom">
+        <div class="weapon-hud">
+          <strong id="weapon-label">Pistol Mk 01</strong>
+          <span id="ammo-label">12 / ∞</span>
+        </div>
+        <span class="hint">WASD move · Mouse aim/fire · R reload · 1–5 quick weapons · Tab arsenal</span>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <div id="menu" class="overlay">
+      <div class="panel menu-panel">
+        <p class="eyebrow">Browser prototype</p>
+        <h1>Infinite Streets</h1>
+        <p>Two cities. Five missions. 500 weapon variants.</p>
+        <p class="muted">An original top-down action prototype with bullet spread, recoil, reloads, and damage falloff.</p>
+        <button id="start-button">Start game</button>
+        <p class="controls">WASD to move · Mouse to aim and fire · R to reload · Tab for the arsenal</p>
+      </div>
+    </div>
+
+    <div id="arsenal" class="overlay hidden">
+      <div class="panel arsenal-panel">
+        <div class="arsenal-header">
+          <div>
+            <p class="eyebrow">500 weapon variants</p>
+            <h2>Arsenal</h2>
+          </div>
+          <button id="close-arsenal">Close</button>
+        </div>
+        <input id="weapon-search" type="search" placeholder="Search weapons or categories" autocomplete="off" />
+        <p id="weapon-count" class="muted"></p>
+        <div id="weapon-list" class="weapon-list"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>
